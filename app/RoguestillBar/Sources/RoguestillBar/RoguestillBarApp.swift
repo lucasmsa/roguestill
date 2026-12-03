@@ -45,7 +45,7 @@ final class AppModel: ObservableObject {
         store.start()
     }
 
-    var glyph: String { menuBarGlyph(for: store.connection) }
+    var online: Bool { menuBarOnline(store.connection) }
 
     var rows: [RuleRow] {
         (store.connection.status?.rules ?? []).map {
@@ -218,7 +218,11 @@ struct RoguestillBarApp: App {
                         offline: model.offline, needsSettings: model.needsSettings,
                         openSettings: { openLoginItems(); model.refreshAgent() }, quit: model.quit)
         } label: {
-            Text(model.glyph)
+            if model.online {
+                Image("MenuBarIcon")
+            } else {
+                Image(systemName: "exclamationmark.triangle")
+            }
         }
         Window("Roguestill Settings", id: "settings") {
             SettingsView(model: settings)

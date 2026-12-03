@@ -34,7 +34,7 @@ public func overlayIcon(gameKey key: String, status: Status?) -> String {
     status?.rules.first { gameKey($0.target) == key }?.icon ?? defaultGameIcon
 }
 
-public func menuBarGlyph(for connection: ConnectionState) -> String {
-    if case .connected = connection { return "🦉" }
-    return "⚠️"
+public func menuBarOnline(_ connection: ConnectionState) -> Bool {
+    if case .connected = connection { return true }
+    return false
 }
