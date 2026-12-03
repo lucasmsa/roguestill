@@ -450,7 +450,7 @@ private let sampleConfig = #"{"noita_save_path":"~/save00","rule":[{"name":"Noit
     #expect(overlayIcon(gameKey: "x", status: status) == "🎮")
     #expect(overlayIcon(gameKey: "unknown", status: status) == "🎮")
     #expect(overlayIcon(gameKey: "noita", status: nil) == "🎮")
-    #expect(menuBarGlyph(for: .connected(status, at: date)) == "⏳")
+    #expect(menuBarGlyph(for: .connected(status, at: date)) == "🦉")
     #expect(menuBarGlyph(for: .daemonDown(lastKnown: nil, since: date)) == "⚠️")
     #expect(menuBarGlyph(for: .unsupportedVersion(2)) == "⚠️")
     var rule = GameRule.new(name: "A", process: "a")

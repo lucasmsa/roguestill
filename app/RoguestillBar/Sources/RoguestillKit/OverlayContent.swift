@@ -35,6 +35,6 @@ public func overlayIcon(gameKey key: String, status: Status?) -> String {
 }
 
 public func menuBarGlyph(for connection: ConnectionState) -> String {
-    if case .connected = connection { return "⏳" }
+    if case .connected = connection { return "🦉" }
     return "⚠️"
 }
