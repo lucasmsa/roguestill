@@ -48,10 +48,11 @@ public struct GameRule: Codable, Equatable, Sendable, Identifiable {
     public var budget: Budget
     public var action: Action
     public var lockChanges: Bool
+    public var icon: String?
     public var id: String { name }
 
     enum CodingKeys: String, CodingKey {
-        case name, target, adapter, budget, action
+        case name, target, adapter, budget, action, icon
         case lockChanges = "lock_changes"
     }
 
@@ -63,15 +64,17 @@ public struct GameRule: Codable, Equatable, Sendable, Identifiable {
         budget = try c.decode(Budget.self, forKey: .budget)
         action = try c.decode(Action.self, forKey: .action)
         lockChanges = try c.decodeIfPresent(Bool.self, forKey: .lockChanges) ?? false
+        icon = try c.decodeIfPresent(String.self, forKey: .icon)
     }
 
-    public init(name: String, target: Target, adapter: String?, budget: Budget, action: Action, lockChanges: Bool = false) {
+    public init(name: String, target: Target, adapter: String?, budget: Budget, action: Action, lockChanges: Bool = false, icon: String? = nil) {
         self.name = name
         self.target = target
         self.adapter = adapter
         self.budget = budget
         self.action = action
         self.lockChanges = lockChanges
+        self.icon = icon
     }
 
     public mutating func addMember(_ name: String) {

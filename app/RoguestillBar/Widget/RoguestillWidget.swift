@@ -41,7 +41,7 @@ struct RoguestillWidgetView: View {
             if let message { Text(message).font(.caption.bold()) }
             ForEach(entry.snapshot?.status?.rules ?? [], id: \.name) { rule in
                 VStack(alignment: .leading, spacing: 3) {
-                    Text(rule.name.uppercased()).font(.caption.bold())
+                    Text("\(rule.icon ?? defaultGameIcon) \(rule.name.uppercased())").font(.caption.bold())
                     Text("LEFT \(formatDuration(rule.remainingSecs))").font(.title3.monospacedDigit().bold())
                     bar(rule)
                     Text("USED \(formatDuration(rule.usedSecs)), RUNS \(rule.runsToday)").font(.caption2)

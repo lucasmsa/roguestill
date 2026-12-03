@@ -442,3 +442,20 @@ private let sampleConfig = #"{"noita_save_path":"~/save00","rule":[{"name":"Noit
     let budget = try #require(((object["rule"] as? [[String: Any]])?.first)?["budget"] as? [String: Any])
     #expect(budget["limit_runs"] as? Int == 3)
 }
+
+@Test func emojiIcons() throws {
+    let json = #"{"v":1,"rules":[{"name":"Noita","target":"noita.exe","used_secs":1,"remaining_secs":2,"runs_today":0,"degraded":false,"state":"ok","icon":"🧙"},{"name":"X","target":"X","used_secs":1,"remaining_secs":2,"runs_today":0,"degraded":false,"state":"ok"}]}"#
+    let status = try JSONDecoder().decode(Status.self, from: Data(json.utf8))
+    #expect(overlayIcon(gameKey: "noita", status: status) == "🧙")
+    #expect(overlayIcon(gameKey: "x", status: status) == "🎮")
+    #expect(overlayIcon(gameKey: "unknown", status: status) == "🎮")
+    #expect(overlayIcon(gameKey: "noita", status: nil) == "🎮")
+    #expect(menuBarGlyph(for: .connected(status, at: date)) == "⏳")
+    #expect(menuBarGlyph(for: .daemonDown(lastKnown: nil, since: date)) == "⚠️")
+    #expect(menuBarGlyph(for: .unsupportedVersion(2)) == "⚠️")
+    var rule = GameRule.new(name: "A", process: "a")
+    #expect(rule.icon == nil)
+    rule.icon = "🗡️"
+    let object = try #require(JSONSerialization.jsonObject(with: JSONEncoder().encode(rule)) as? [String: Any])
+    #expect(object["icon"] as? String == "🗡️")
+}

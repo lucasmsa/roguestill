@@ -19,4 +19,6 @@ pub struct RuleStatus {
     pub limit_runs: Option<u64>,
     #[serde(default)]
     pub kill_in_secs: Option<u64>,
+    #[serde(default)]
+    pub icon: Option<String>,
 }

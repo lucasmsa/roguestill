@@ -9,7 +9,7 @@ public struct OverlayContent: Equatable, Sendable {
 
 private let warningSeconds = 10.0
 
-private func gameKey(_ target: String) -> String {
+public func gameKey(_ target: String) -> String {
     let lower = target.lowercased()
     return lower.hasSuffix(".exe") ? String(lower.dropLast(4)) : lower
 }
@@ -26,4 +26,15 @@ public func overlayContent(for state: OverlayState) -> OverlayContent? {
     case .hidden:
         return nil
     }
+}
+
+public let defaultGameIcon = "🎮"
+
+public func overlayIcon(gameKey key: String, status: Status?) -> String {
+    status?.rules.first { gameKey($0.target) == key }?.icon ?? defaultGameIcon
+}
+
+public func menuBarGlyph(for connection: ConnectionState) -> String {
+    if case .connected = connection { return "⏳" }
+    return "⚠️"
 }

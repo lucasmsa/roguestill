@@ -2,6 +2,7 @@ noita_save_path = "~/Library/Application Support/CrossOver/Bottles/Steam/drive_c
 
 [[rule]]
 name = "Noita"
+icon = "🧙"
 adapter = "noita"
 [rule.target]
 process = "noita.exe"

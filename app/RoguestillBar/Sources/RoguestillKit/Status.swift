@@ -21,6 +21,7 @@ public struct RuleStatus: Codable, Equatable, Sendable {
     public let blockedSeq: UInt64
     public let limitRuns: UInt64?
     public let killInSecs: UInt64?
+    public let icon: String?
 
     enum CodingKeys: String, CodingKey {
         case name, target, degraded, state
@@ -30,10 +31,11 @@ public struct RuleStatus: Codable, Equatable, Sendable {
         case blockedSeq = "blocked_seq"
         case limitRuns = "limit_runs"
         case killInSecs = "kill_in_secs"
+        case icon
     }
 
     public init(name: String, target: String, usedSecs: UInt64, remainingSecs: UInt64,
-                runsToday: UInt64, degraded: Bool, state: String, blockedSeq: UInt64 = 0, limitRuns: UInt64? = nil, killInSecs: UInt64? = nil) {
+                runsToday: UInt64, degraded: Bool, state: String, blockedSeq: UInt64 = 0, limitRuns: UInt64? = nil, killInSecs: UInt64? = nil, icon: String? = nil) {
         self.name = name
         self.target = target
         self.usedSecs = usedSecs
@@ -44,6 +46,7 @@ public struct RuleStatus: Codable, Equatable, Sendable {
         self.blockedSeq = blockedSeq
         self.limitRuns = limitRuns
         self.killInSecs = killInSecs
+        self.icon = icon
     }
 
     public init(from decoder: any Decoder) throws {
@@ -58,6 +61,7 @@ public struct RuleStatus: Codable, Equatable, Sendable {
         blockedSeq = try c.decodeIfPresent(UInt64.self, forKey: .blockedSeq) ?? 0
         limitRuns = try c.decodeIfPresent(UInt64.self, forKey: .limitRuns)
         killInSecs = try c.decodeIfPresent(UInt64.self, forKey: .killInSecs)
+        icon = try c.decodeIfPresent(String.self, forKey: .icon)
     }
 }
 

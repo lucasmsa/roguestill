@@ -6,9 +6,6 @@ import SwiftUI
 import WidgetKit
 
 struct Appearance {
-    let normalIcon = "hourglass"
-    let failureIcon = "exclamationmark.triangle"
-    let shieldIcon = "shield.fill"
     let panelSize = CGSize(width: 360, height: 104)
     let screenInset: CGFloat = 20
     let spacing: CGFloat = 12
@@ -48,10 +45,7 @@ final class AppModel: ObservableObject {
         store.start()
     }
 
-    var icon: String {
-        if case .connected = store.connection { return appearance.normalIcon }
-        return appearance.failureIcon
-    }
+    var glyph: String { menuBarGlyph(for: store.connection) }
 
     var rows: [RuleRow] {
         (store.connection.status?.rules ?? []).map {
@@ -107,7 +101,9 @@ final class AppModel: ObservableObject {
             return
         }
         guard let content = overlayContent(for: state) else { return }
-        panel.contentView = NSHostingView(rootView: OverlayView(content: content, icon: gameIcon(content.gameKey),
+        panel.contentView = NSHostingView(rootView: OverlayView(content: content,
+                                                                icon: overlayIcon(gameKey: content.gameKey,
+                                                                                  status: store.connection.status),
                                                                 appearance: appearance))
         let frame = screen.visibleFrame
         panel.setFrameOrigin(NSPoint(x: frame.maxX - appearance.panelSize.width - appearance.screenInset,
@@ -160,7 +156,7 @@ struct MenuContent: View {
 
 struct OverlayView: View {
     let content: OverlayContent
-    let icon: NSImage?
+    let icon: String
     let appearance: Appearance
 
     var body: some View {
@@ -187,13 +183,8 @@ struct OverlayView: View {
         .overlay(Rectangle().stroke(appearance.frame, lineWidth: 4))
     }
 
-    @ViewBuilder private var gameMark: some View {
-        if let icon {
-            Image(nsImage: icon).resizable().interpolation(.none).frame(width: 32, height: 32)
-                .accessibilityHidden(true)
-        } else {
-            Image(systemName: appearance.shieldIcon).font(.title).foregroundStyle(.gray).accessibilityHidden(true)
-        }
+    private var gameMark: some View {
+        Text(icon).font(.system(size: 30)).frame(width: 36, height: 36).accessibilityHidden(true)
     }
 }
 
@@ -202,11 +193,6 @@ let appResources = Bundle.module
 #else
 let appResources = Bundle.main
 #endif
-
-@MainActor
-func gameIcon(_ key: String) -> NSImage? {
-    appResources.url(forResource: key, withExtension: "png", subdirectory: "Resources").flatMap(NSImage.init(contentsOf:))
-}
 
 func registerPixelFont() {
     guard let url = appResources.url(forResource: "Silkscreen-Regular", withExtension: "ttf", subdirectory: "Resources")
@@ -227,10 +213,12 @@ struct RoguestillBarApp: App {
     @StateObject private var settings = SettingsModel()
 
     var body: some Scene {
-        MenuBarExtra("roguestill", systemImage: model.icon) {
+        MenuBarExtra {
             MenuContent(rows: model.rows, message: model.message, lastSeen: model.lastSeen,
                         offline: model.offline, needsSettings: model.needsSettings,
                         openSettings: { openLoginItems(); model.refreshAgent() }, quit: model.quit)
+        } label: {
+            Text(model.glyph)
         }
         Window("Roguestill Settings", id: "settings") {
             SettingsView(model: settings)

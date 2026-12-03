@@ -203,6 +203,7 @@ impl Runtime {
             degraded,
             blocked_seq: self.enforcement.blocks,
             limit_runs: self.rule.budget.run_limit(),
+            icon: self.rule.icon.clone(),
             kill_in_secs: match state {
                 State::Warning { kill_in } => Some(kill_in),
                 _ => None,
@@ -328,6 +329,7 @@ mod tests {
         let mut runtime = Runtime::new(config.rule[0].clone(), &clock, &db).unwrap();
         let before = poll(&mut runtime, &clock, &db, &config);
         assert_eq!((before.state.as_str(), before.limit_runs), ("ok", Some(1)));
+        assert_eq!(before.icon.as_deref(), Some("🧙"));
         db.run(&runtime.rule, 0, 100, ("start", 600.0, true))
             .unwrap();
         clock.0.set(102);

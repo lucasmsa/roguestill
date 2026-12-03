@@ -19,6 +19,8 @@ pub struct Rule {
     pub action: Action,
     #[serde(default)]
     pub lock_changes: bool,
+    #[serde(default)]
+    pub icon: Option<String>,
 }
 
 #[derive(Clone, Debug, PartialEq, Deserialize, Serialize)]
@@ -118,6 +120,10 @@ pub fn parse(input: &str) -> Result<Config, String> {
             || !names.insert(&rule.name)
             || reset_hour > 23
             || limit_runs == Some(0)
+            || rule
+                .icon
+                .as_deref()
+                .is_some_and(|icon| icon.chars().count() > 12)
             || limit_minutes == 0
             || limit_minutes > u64::MAX / 60
             || idle_pause_minutes > u64::MAX / 60

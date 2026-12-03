@@ -89,7 +89,13 @@ struct RuleSection: View {
     let remove: () -> Void
 
     var body: some View {
-        Section(rule.name) {
+        Section("\(rule.icon ?? defaultGameIcon) \(rule.name)") {
+            LabeledContent("Icon") {
+                TextField("Icon", text: Binding(get: { rule.icon ?? "" },
+                                                set: { rule.icon = $0.isEmpty ? nil : String($0.suffix(1)) }),
+                          prompt: Text(defaultGameIcon))
+                    .labelsHidden().multilineTextAlignment(.trailing).frame(width: 60)
+            }
             MembersEditor(rule: $rule)
             Stepper("Daily limit: \(formatDuration(UInt64(rule.budget.limitMinutes) * 60))", value: $rule.budget.limitMinutes, in: 1...1440, step: 5)
             Toggle("Limit runs per day", isOn: Binding(get: { rule.budget.limitRuns != nil },
